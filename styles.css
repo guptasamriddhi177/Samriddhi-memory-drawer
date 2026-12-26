@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffd3de; color: #6b1231; font: 16px/1.35 "Pixelify Sans", monospace; text-align: center; overflow-x: hidden; }
+h1 { margin: 16px 8px 0; } p { margin: 4px; }
+img { display: block; max-width: 100%; }
+.stage { --w: min(100vw - 16px, 860px); position: relative; width: var(--w); height: var(--w); margin: 8px auto; }
+.top-board, .dr { position: absolute; border: 3px solid #7d2845; border-radius: 4px; }
+.top-board, .dr { background: repeating-linear-gradient(91deg, transparent 0 22px, rgba(100,15,45,.2) 22px 24px, transparent 24px 37px, rgba(255,255,255,.12) 37px 40px), #c9577b; }
+.top-board { z-index: 2; left: 31%; top: 32%; width: 38%; height: 36%; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(90,10,40,.35); }
+.note { width: 66%; height: 86%; background: #fff5f7; border-left: 8px solid #f29ab5; transform: rotate(-4deg); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: clamp(9px, 2vw, 16px); overflow: hidden; }
+.note img { width: 45%; image-rendering: pixelated; } .note h2 { margin: 0; font-size: 1.3em; }
+.dr { z-index: 1; background-color: #a63c60; padding: 22px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .3s; }
+.dr.dragging { transition: none; cursor: grabbing; }
+.dr:focus-visible { outline: 4px dashed #6b1231; }
+.in { height: 100%; background: #fff5f7; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; font-size: clamp(9px, 1.7vw, 15px); overflow: hidden; }
+.in > img { flex: 1; min-height: 0; width: 100%; object-fit: contain; pointer-events: none; }
+.top, .bottom { left: 34%; width: 32%; height: 31%; }
+.top { top: 1%; } .bottom { bottom: 1%; }
+.left, .right { top: 34%; width: 32%; height: 32%; }
+.left { left: 0; } .right { right: 0; }
+.bubble { position: relative; width: 100%; max-height: 100%; aspect-ratio: 1; flex: none; }
+.bubble img { width: 100%; pointer-events: none; }
+.bubble p { position: absolute; margin: 0; left: 14%; width: 69%; top: 42%; height: 14%; display: grid; place-items: center; font-size: .7em; line-height: 1; white-space: nowrap; }
+.stickers { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+.stickers img { width: min(28vw, 200px); background: #fff; image-rendering: pixelated; }
+@media (max-width: 500px) { .dr { padding: 10px; } }
